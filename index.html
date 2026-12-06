@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diktaş Soğutma · Ticari soğutma, 1961'den beri Ankara'da</title>
+<meta name="description" content="Diktaş Soğutma A.Ş. — market ve süpermarketler için yatay ve dikey reyon soğutucular, derin dondurucular ve merkezi soğutma sistemleri. 1961'den beri Ankara'da üretim.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1b2a">
+<meta property="og:title" content="Diktaş Soğutma — ön tasarım">
+<meta property="og:description" content="Buğulu camın ardındaki ürün satılmaz.">
+<meta property="og:image" content="https://kozguven.github.io/diktas-onizleme/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{
+  --ink:#0c1b2a; --ink-2:#13283c; --ink-3:#1c3650;
+  --blue:#0b6fb6; --blue-2:#3d9ad8; --ice:#cfe6f5;
+  --paper:#f6f8f9; --frost:#e9eff2; --white:#fff;
+  --steel:#7d8d9a; --muted:#536474;
+  --line:rgba(12,27,42,.12); --line-d:rgba(207,230,245,.14);
+  --warm:#de6b2a;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,4vw,56px);
+  --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{font-weight:650;font-variation-settings:"wdth" 112;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(34px,4.6vw,64px)}
+h3{font-size:22px;letter-spacing:-.01em}
+em{font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:15px 22px;border-radius:2px;font-weight:550;font-size:15px;transition:background .2s}
+.btn:hover{background:var(--blue)}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(3px)}
+.link{font-weight:550;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,color .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.nav.solid{background:rgba(246,248,249,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.wm{font-weight:800;font-variation-settings:"wdth" 125;font-size:22px;letter-spacing:.02em;color:var(--blue)}
+.est{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.nav nav{display:flex;gap:28px;font-size:14.5px;font-weight:500}
+.nav nav a{position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .25s}
+.nav nav a:hover::after{right:0}
+.nav-r{display:flex;align-items:center;gap:18px}
+.lang{font-family:var(--mono);font-size:12px}.lang span{color:var(--steel)}
+.btn-s{font-size:14px;font-weight:600;padding:10px 16px;border:1px solid var(--ink);border-radius:2px;transition:.2s}
+.btn-s:hover{background:var(--ink);color:#fff}
+.burger{display:none;width:40px;height:40px;position:relative}
+.burger i{position:absolute;left:9px;right:9px;height:1.5px;background:var(--ink);transition:.25s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:23px}
+.nav.open .burger i:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.open .burger i:nth-child(2){top:19px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#dfe8ed;touch-action:pan-y}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fog{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+.finger{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1px solid rgba(12,27,42,.35);pointer-events:none;opacity:0;transition:opacity .3s;z-index:3}
+.hero:hover .finger{opacity:1}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(36px,8vh,96px);z-index:2;pointer-events:none}
+.hero-copy .inner{max-width:680px}
+.hero-copy .eyebrow{color:var(--ink)}
+.hero h1{font-size:clamp(44px,6.6vw,104px);margin:22px 0 22px;color:var(--ink)}
+.hero h1 em{color:var(--blue)}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);max-width:520px;color:#1f3346}
+.hero .ctas{display:flex;gap:26px;align-items:center;margin-top:30px;pointer-events:auto;flex-wrap:wrap}
+.hint{position:absolute;top:96px;right:var(--pad);z-index:2;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:flex;gap:10px;align-items:center;pointer-events:none;transition:opacity .6s}
+.hint svg{width:18px;height:18px}
+.hint.gone{opacity:0}
+.readout{position:absolute;right:var(--pad);bottom:clamp(36px,8vh,96px);z-index:2;width:300px;background:rgba(12,27,42,.88);color:#e8f2f8;border-radius:3px;padding:16px 18px;font-family:var(--mono);font-size:12px;backdrop-filter:blur(6px)}
+.readout .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line-d)}
+.readout .row:last-of-type{border:0}
+.readout b{font-weight:500;color:#fff}
+.readout .big{font-family:var(--sans);font-variation-settings:"wdth" 110;font-size:30px;font-weight:600;letter-spacing:-.01em}
+.readout .cap{color:#8fb0c6;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.sw{margin-top:12px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0 0;border-top:1px solid var(--line-d);font-family:var(--mono);font-size:12px;color:#e8f2f8;text-transform:uppercase;letter-spacing:.05em}
+.sw .t{width:40px;height:22px;border-radius:20px;background:#2a4257;position:relative;transition:.25s}
+.sw .t::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#b7c9d6;transition:.25s}
+.sw[aria-pressed="true"] .t{background:var(--warm)}
+.sw[aria-pressed="true"] .t::after{left:21px;background:#fff}
+
+/* FACTS */
+.facts{background:var(--ink);color:#e6eef4}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.facts li{padding:30px 24px 30px 0;border-right:1px solid var(--line-d);margin-right:24px}
+.facts li:last-child{border:0;margin:0}
+.facts .n{font-variation-settings:"wdth" 118;font-weight:600;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.02em;color:#fff;line-height:1}
+.facts .l{margin-top:10px;font-size:13.5px;color:#9fb6c8;line-height:1.4}
+
+section{position:relative}
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--muted);max-width:520px;font-size:18px}
+.sec-head h2{margin-top:18px}
+
+/* PLAN */
+.plan{background:var(--ink);color:#e6eef4;overflow:hidden}
+.plan .eyebrow{color:var(--blue-2)}
+.plan .sec-head p{color:#9fb6c8}
+.plan-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:stretch}
+.board{position:relative;border:1px solid var(--line-d);border-radius:3px;background:
+  linear-gradient(var(--line-d) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--line-d) 1px,transparent 1px) 0 0/40px 40px,#0f2235;padding:18px}
+.board-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-d);border-radius:3px;padding:3px;background:rgba(12,27,42,.6)}
+.seg button{padding:8px 14px;font-size:13px;font-weight:550;color:#9fb6c8;border-radius:2px;transition:.2s}
+.seg button[aria-pressed="true"]{background:#e6eef4;color:var(--ink)}
+.board svg{width:100%;height:auto;display:block}
+.z{cursor:pointer}
+.z rect,.z path.f{fill:rgba(61,154,216,.24);stroke:#8fcbf2;stroke-width:2;transition:fill .25s}
+.z:hover rect,.z:hover path.f,.z.on rect,.z.on path.f{fill:rgba(61,154,216,.5)}
+.z text{fill:#e3f1fa;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.05em;pointer-events:none}
+.z.on text{fill:#fff}
+.wall{fill:none;stroke:#e3f1fa;stroke-width:4}
+.gond{fill:rgba(207,230,245,.08);stroke:rgba(207,230,245,.38);stroke-width:1}
+.lbl{fill:#86a5bc;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.pipe{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:opacity .5s}
+.pipe.liq{stroke:var(--warm);stroke-dasharray:2 9;animation:flow 1.4s linear infinite}
+.pipe.suc{stroke:#56b4ff;stroke-dasharray:10 8;animation:flow 1.1s linear infinite reverse;opacity:.9}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.heat{opacity:0;transition:opacity .5s}
+.heat path{fill:none;stroke:var(--warm);stroke-width:1.6;stroke-linecap:round}
+.mode-plug .pipe{opacity:0}
+.mode-plug .heat{opacity:1}
+.mode-plug .z-merkezi{opacity:.25}
+.legend{display:flex;gap:18px;margin-top:12px;font-family:var(--mono);font-size:11px;color:#9fb6c8;text-transform:uppercase;letter-spacing:.05em;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px dashed;vertical-align:middle;margin-right:8px}
+.info{border:1px solid var(--line-d);border-radius:3px;background:#f6f8f9;color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.info .pic{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+.info .pic img{width:88%;height:88%;object-fit:contain;transition:opacity .25s}
+.info .pic .tag{position:absolute;left:14px;top:14px}
+.info .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.info h3{font-size:26px}
+.info p{color:var(--muted);font-size:15.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+.kv dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);padding-top:3px}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--frost);border:1px solid var(--line);padding:3px 8px;border-radius:20px;margin:0 4px 4px 0}
+.chip.t{background:var(--ink);color:#fff;border-color:var(--ink)}
+.modenote{margin-top:18px;font-size:15px;color:#cfe6f5;max-width:880px;min-height:48px}
+.modenote b{color:#fff;font-weight:600}
+
+/* CONFIG */
+.cfg{margin-top:28px;border:1px solid var(--line-d);border-radius:3px;display:grid;grid-template-columns:1fr 1.6fr;background:#0f2235}
+.cfg-l{padding:28px;border-right:1px solid var(--line-d)}
+.cfg-l h3{color:#fff;margin:14px 0 10px;font-size:26px}
+.cfg-l p{color:#9fb6c8;font-size:15px}
+.area{margin-top:26px}
+.area .v{font-variation-settings:"wdth" 118;font-size:48px;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1}
+.area .v small{font-size:18px;color:#9fb6c8;margin-left:6px}
+.area .k{font-family:var(--mono);font-size:12px;color:var(--blue-2);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:16px}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--blue-2) var(--p,20%),#2a4257 var(--p,20%))}
+input[type=range]::-moz-range-track{height:2px;background:#2a4257}
+input[type=range]::-moz-range-progress{height:2px;background:var(--blue-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--blue);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#6f8ea6;margin-top:4px}
+.cfg-r{padding:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.out{padding:16px 18px 18px 0;border-bottom:1px solid var(--line-d)}
+.out:nth-child(odd){border-right:1px solid var(--line-d);margin-right:18px}
+.out .k{font-family:var(--mono);font-size:11px;color:#9fb6c8;text-transform:uppercase;letter-spacing:.06em}
+.out .v{font-variation-settings:"wdth" 115;font-size:30px;font-weight:600;color:#fff;margin-top:6px;letter-spacing:-.01em;line-height:1.1}
+.out .v small{font-size:15px;color:#9fb6c8;font-weight:400}
+.out .s{font-size:13px;color:#7f9cb2;margin-top:4px}
+.out.wide{grid-column:1/-1;border-right:0;margin-right:0;border-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.out.wide .btn{background:#fff;color:var(--ink)}
+.out.wide .btn:hover{background:var(--blue-2);color:#fff}
+.foot-note{font-size:12.5px;color:#6f8ea6;margin-top:14px;font-family:var(--mono);letter-spacing:.02em}
+
+/* EDITORIAL */
+.edit{display:grid;grid-template-columns:1.25fr 1fr;min-height:640px;background:var(--white)}
+.edit .im{background:url(img/reyon.jpg) center/cover}
+.edit .tx{padding:clamp(48px,7vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:24px;max-width:640px}
+.edit h2{font-size:clamp(32px,3.8vw,54px)}
+.edit p{color:var(--muted);font-size:18px}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:8px}
+.spec div{padding:18px 14px 0 0}
+.spec b{display:block;font-variation-settings:"wdth" 115;font-size:26px;font-weight:600;letter-spacing:-.01em}
+.spec span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+
+/* PRODUCTS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.tabs button{padding:14px 4px;margin-right:22px;font-size:15.5px;font-weight:550;color:var(--muted);position:relative}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.tabs sup{font-family:var(--mono);font-size:10.5px;color:var(--steel);margin-left:4px}
+.fam-note{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:22px;color:var(--muted);flex-wrap:wrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.card{scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:border-color .2s,transform .3s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card:hover{border-color:var(--ink)}
+.card .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+.card .ph img{width:86%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .meta{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.card h3{font-size:22px}
+.card .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.card .no{font-family:var(--mono);font-size:11px;color:var(--steel)}
+.why{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.why div{padding:26px 26px 0 0}
+.why div+div{padding-left:26px;border-left:1px solid var(--line)}
+.why h3{font-size:19px;margin:12px 0 8px}
+.why p{font-size:15px;color:var(--muted)}
+
+/* TEST */
+.test{background:#0a1724;color:#e6eef4}
+.test .eyebrow{color:var(--blue-2)}
+.test .sec-head p{color:#9fb6c8}
+.lab{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+.chart{border:1px solid var(--line-d);border-radius:3px;padding:22px 22px 12px;background:#0d1e2f}
+.chart-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.chart-top .mono{color:#9fb6c8}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.ax{stroke:rgba(207,230,245,.14);stroke-width:1}
+.axt{fill:#6f8ea6;font-family:var(--mono);font-size:10.5px}
+.band{fill:rgba(61,154,216,.12)}
+.bandl{stroke:rgba(127,192,234,.6);stroke-dasharray:3 4}
+#curve{fill:none;stroke:#fff;stroke-width:2}
+.dfl{fill:var(--warm);font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.dfr{fill:rgba(222,107,42,.1)}
+.cond{display:grid;gap:0;border:1px solid var(--line-d);border-radius:3px;align-content:start}
+.cond div{padding:20px 22px;border-bottom:1px solid var(--line-d)}
+.cond div:last-child{border:0}
+.cond .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9fb6c8}
+.cond .v{font-variation-settings:"wdth" 115;font-size:34px;font-weight:600;color:#fff;letter-spacing:-.01em;margin-top:4px;line-height:1.1}
+.cond p{font-size:14px;color:#9fb6c8;margin-top:6px}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--line-d)}
+.certs div{padding:22px 22px 0 0}
+.certs div+div{padding-left:22px;border-left:1px solid var(--line-d)}
+.certs b{display:block;color:#fff;font-weight:600;font-size:16px}
+.certs span{font-size:14px;color:#9fb6c8}
+
+/* HISTORY */
+.hist{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.stage{position:sticky;top:110px;height:min(560px,calc(100vh - 160px));display:flex;flex-direction:column}
+.sq-box{position:relative;flex:1;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sq{position:absolute;left:0;bottom:0;border:1px solid var(--ink);background:rgba(11,111,182,.04);transition:width .8s cubic-bezier(.2,.7,.2,1),height .8s cubic-bezier(.2,.7,.2,1),opacity .5s,background .5s;opacity:0}
+.sq.show{opacity:1}
+.sq.cur{background:rgba(11,111,182,.12);border-color:var(--blue)}
+.sq em{position:absolute;right:6px;top:4px;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.sq.cur em{color:var(--blue)}
+.stage-cap{display:flex;justify-content:space-between;align-items:end;margin-top:16px;gap:20px}
+.yr{font-variation-settings:"wdth" 125;font-weight:700;font-size:clamp(56px,7vw,104px);letter-spacing:-.03em;line-height:.9}
+.m2{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right}
+.m2 b{display:block;font-family:var(--sans);font-variation-settings:"wdth" 115;font-size:28px;color:var(--ink);font-weight:600}
+.steps{list-style:none;padding:20vh 0 30vh}
+.steps li{padding:30px 0;border-top:1px solid var(--line);min-height:34vh;opacity:.35;transition:opacity .4s}
+.steps li.act{opacity:1}
+.steps .y{font-family:var(--mono);font-size:12px;color:var(--blue);letter-spacing:.06em}
+.steps h3{font-size:28px;margin:10px 0 10px}
+.steps p{color:var(--muted);max-width:460px}
+
+/* FACTORY */
+.fac{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background:#203243 url(img/fabrika.jpg) center/cover}
+.fac::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,27,42,0) 30%,rgba(12,27,42,.9) 100%)}
+.fac .wrap{position:relative;width:100%;padding-bottom:clamp(40px,7vw,90px)}
+.fac h2{max-width:900px;margin:18px 0 32px}
+.fac .eyebrow{color:#9fd0f2}
+.mach{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.25)}
+.mach div{padding:20px 20px 0 0}
+.mach div+div{padding-left:20px;border-left:1px solid rgba(255,255,255,.2)}
+.mach b{display:block;font-size:17px;font-weight:600}
+.mach span{font-size:14px;color:#c4d6e3}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.big-n{font-variation-settings:"wdth" 125;font-weight:700;font-size:clamp(80px,12vw,180px);letter-spacing:-.04em;line-height:.85;color:var(--blue)}
+.exp p{color:var(--muted);font-size:18px;max-width:460px;margin-top:18px}
+.addr{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;border-top:1px solid var(--line);padding-top:24px;font-size:16px}
+.addr dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);padding-top:4px}
+.addr a{border-bottom:1px solid var(--line)}
+.addr a:hover{border-color:var(--ink)}
+form{background:var(--white);border:1px solid var(--line);border-radius:3px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
+form h3{font-size:28px}
+form .sub{color:var(--muted);font-size:15px;margin-top:-6px}
+.fld{display:grid;gap:6px}
+.fld label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--blue);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:20px;padding:7px 13px;cursor:pointer;user-select:none;transition:.2s}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick input:checked+span{color:#fff}
+.pick label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{font-size:14px;color:var(--blue);min-height:20px}
+
+footer{background:var(--ink);color:#9fb6c8;padding:56px 0 34px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:#6f8ea6;margin-bottom:12px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:#fff}
+footer .wm{color:#fff}
+.copy{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line-d);padding-top:22px;margin-top:20px;font-size:12.5px;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .nav nav{display:none}
+  .burger{display:block}
+  .nav.open nav{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);padding:8px var(--pad) 20px;box-shadow:0 10px 30px rgba(12,27,42,.1)}
+  .nav.open nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .nav.open{background:var(--paper)}
+  .lang{display:none}
+  .facts ul{grid-template-columns:repeat(2,1fr)}
+  .facts li{border-right:0;margin-right:0;border-bottom:1px solid var(--line-d);padding:22px 12px 22px 0}
+  .facts li:last-child{grid-column:1/-1}
+  .sec-head,.plan-grid,.cfg,.lab,.contact,.hist,.edit{grid-template-columns:1fr}
+  .cfg-l{border-right:0;border-bottom:1px solid var(--line-d)}
+  .edit .im{min-height:380px}
+  .why,.certs,.mach{grid-template-columns:1fr 1fr}
+  .why div+div,.certs div+div,.mach div+div{padding-left:0;border-left:0}
+  .why div,.certs div,.mach div{padding:20px 16px 0 0}
+  .stage{position:sticky;top:72px;height:300px;background:var(--paper);z-index:2;padding-top:16px}
+  .steps{padding:4vh 0 10vh}
+  .steps li{min-height:auto;padding:26px 0}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav-r .btn-s{display:none}
+  .readout{left:var(--pad);right:var(--pad);width:auto;bottom:16px;padding:10px 14px;display:flex;align-items:center;gap:16px}
+  .readout .rows,.readout .cap{display:none}
+  .readout .big{font-size:22px;white-space:nowrap}
+  .sw{margin:0;padding:0;border:0;flex:1;gap:10px}
+  .hero-copy{bottom:96px}
+  .hero h1{margin:16px 0 16px}
+  .hero .ctas{margin-top:22px}
+  .hint{top:84px}
+  .cfg-r{grid-template-columns:1fr}
+  .out:nth-child(odd){border-right:0;margin-right:0}
+  .spec{grid-template-columns:1fr 1fr 1fr}
+  .row2{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .stage{height:250px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Diktaş ana sayfa"><span class="wm">DİKTAŞ</span><span class="est">EST. 1961 · ANKARA</span></a>
+    <nav id="menu">
+      <a href="#planlayici">Market Planlayıcı</a>
+      <a href="#urunler">Ürünler</a>
+      <a href="#test">Test Odası</a>
+      <a href="#tarihce">Tarihçe</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="nav-r">
+      <span class="lang">TR <span>/ EN</span></span>
+      <a class="btn-s" href="#iletisim">Teklif isteyin</a>
+      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Giriş">
+  <img class="hero-img" src="img/hero.jpg" alt="Cam kapılı dikey soğutucuda süt ürünleri, peynir ve yumurta">
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="finger" id="finger" aria-hidden="true"></div>
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.5L4 15.2a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg>Camdaki buğuyu silin</div>
+
+  <div class="hero-copy">
+    <div class="wrap"><div class="inner">
+      <p class="eyebrow">Ticari soğutma · Ankara'da üretim</p>
+      <h1>Buğulu camın ardındaki ürün <em>satılmaz.</em></h1>
+      <p class="lead">Mikro marketten hipermarkete; reyon soğutucu, cam kapılı dolap, derin dondurucu ve merkezi soğutma sistemini tek elden tasarlıyor, test ediyor, üretiyoruz.</p>
+      <div class="ctas">
+        <a class="btn" href="#planlayici">Marketinizi birlikte planlayalım <span class="ar">→</span></a>
+        <a class="link" href="#urunler">Ürün ailesi</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="readout" aria-live="off">
+    <div class="cap">Canlı dolap verisi · temsili</div>
+    <div class="big" id="tProd">+3,2 °C</div>
+    <div class="rows">
+      <div class="row"><span>Ürün sınıfı</span><b>M1 · −1/+5 °C</b></div>
+      <div class="row"><span>Ortam</span><b>25 °C · %60 BN</b></div>
+      <div class="row"><span>Cam görünürlüğü</span><b id="vis">%12</b></div>
+    </div>
+    <button class="sw" id="heat" aria-pressed="false"><span>Cam ısıtma</span><span class="t"></span></button>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts" aria-label="Rakamlarla Diktaş">
+  <div class="wrap">
+    <ul>
+      <li><div class="n">1961</div><div class="l">Ticari hayata başladığımız yıl</div></li>
+      <li><div class="n">20.000 m²</div><div class="l">Sincan 1. OSB'de kapalı üretim alanı</div></li>
+      <li><div class="n">32 ülke</div><div class="l">İhracat yapılan pazar; 1989'da Almanya ile başladı</div></li>
+      <li><div class="n">24 ürün</div><div class="l">Birleşik Krallık enerji verimliliği listesinde (ETL)</div></li>
+      <li><div class="n">EN 23953</div><div class="l">Bristol Üniversitesi akreditasyonlu test odası</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PLANLAYICI -->
+<section class="plan sec" id="planlayici">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Süpermarketinizi biz kuralım</p>
+        <h2>Bir marketin soğuk zinciri, tek plan üzerinde.</h2>
+      </div>
+      <p>Reyondan soğuk odaya, dolaptan makine dairesine kadar her ekipman birbirine bağlı çalışır. Plandaki alanların üzerine gelin; hangi ürün ailesinin nerede, hangi sıcaklıkta çalıştığını görün.</p>
+    </div>
+
+    <div class="plan-grid reveal">
+      <div class="board" id="board">
+        <div class="board-top">
+          <span class="mono" style="color:#9fb6c8">Örnek yerleşim · 620 m² süpermarket</span>
+          <div class="seg" role="group" aria-label="Soğutma tipi">
+            <button aria-pressed="true" data-mode="remote">Merkezi sistem</button>
+            <button aria-pressed="false" data-mode="plug">İçten motorlu</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 1000 600" role="img" aria-label="Süpermarket kat planı">
+          <!-- satış alanı duvarları -->
+          <path class="wall" d="M40 40 H800 V560 H640 M560 560 H40 Z"/>
+          <path class="wall" d="M800 40 H960 V330 H800" style="stroke-width:2"/>
+          <text class="lbl" x="822" y="320">DEPO / ARKA ALAN</text>
+          <text class="lbl" x="580" y="585">GİRİŞ</text>
+          <path d="M560 560 l0 -26 M640 560 l0 -26" stroke="#6f8ea6" stroke-width="1"/>
+          <!-- gondollar -->
+          <g>
+            <rect class="gond" x="190" y="170" width="380" height="22"/>
+            <rect class="gond" x="190" y="235" width="380" height="22"/>
+            <rect class="gond" x="190" y="300" width="380" height="22"/>
+            <rect class="gond" x="190" y="365" width="380" height="22"/>
+            <text class="lbl" x="190" y="160">KURU GIDA REYONLARI</text>
+          </g>
+          <!-- kasalar -->
+          <g>
+            <rect class="gond" x="660" y="420" width="70" height="26"/>
+            <rect class="gond" x="660" y="470" width="70" height="26"/>
+            <text class="lbl" x="662" y="410">KASALAR</text>
+          </g>
+
+          <!-- borular (merkezi) -->
+          <g id="pipes">
+            <path class="pipe liq" d="M905 470 V362 H780 V75 H140"/>
+            <path class="pipe suc" d="M915 470 V370 H788 V83 H140"/>
+            <path class="pipe liq" d="M780 120 H110 V150"/>
+            <path class="pipe suc" d="M788 128 H118 V150"/>
+            <path class="pipe liq" d="M780 330 H560 V440 H545"/>
+            <path class="pipe suc" d="M788 338 H568 V452 H545"/>
+            <path class="pipe liq" d="M905 362 V255 H905"/>
+            <path class="pipe suc" d="M915 370 V255"/>
+          </g>
+
+          <!-- bölgeler -->
+          <g class="z z-dikey" data-z="dikey" tabindex="0" role="button" aria-label="Açık tip dikey soğutucular">
+            <rect x="140" y="52" width="400" height="32"/><text x="150" y="104">AÇIK TİP DİKEY · M1/M2</text>
+          </g>
+          <g class="z z-camkapi" data-z="camkapi" tabindex="0" role="button" aria-label="Cam kapılı dikey soğutucular">
+            <rect x="550" y="52" width="230" height="32"/><text x="560" y="104">CAM KAPILI · H1/M2</text>
+          </g>
+          <g class="z z-yatay" data-z="yatay" tabindex="0" role="button" aria-label="Yatay tip servis reyonu">
+            <path class="f" d="M52 150 h48 v290 h-48 z"/><text x="62" y="462">ŞARKÜTERİ · M1</text>
+          </g>
+          <g class="z z-dondurucu" data-z="dondurucu" tabindex="0" role="button" aria-label="Havuz tipi derin dondurucular">
+            <rect x="240" y="425" width="300" height="42" rx="4"/><text x="250" y="490">HAVUZ TİPİ · L1</text>
+          </g>
+          <g class="z z-plugin" data-z="plugin" tabindex="0" role="button" aria-label="İçten motorlu şişe soğutucu">
+            <rect x="740" y="410" width="44" height="90"/><text x="672" y="526">İÇTEN MOTORLU</text>
+          </g>
+          <g class="z z-sogukoda" data-z="sogukoda" tabindex="0" role="button" aria-label="Soğuk oda">
+            <rect x="830" y="60" width="110" height="150"/><text x="846" y="140">SOĞUK ODA</text>
+          </g>
+          <g class="z z-merkezi" data-z="merkezi" tabindex="0" role="button" aria-label="Merkezi soğutma ünitesi">
+            <rect x="860" y="470" width="100" height="90"/><text x="868" y="582">MERKEZİ ÜNİTE</text>
+          </g>
+
+          <!-- içten motorlu modda ısı -->
+          <g class="heat" aria-hidden="true">
+            <path d="M300 36 q6 -8 0 -16 q-6 -8 0 -16 M360 36 q6 -8 0 -16 q-6 -8 0 -16 M420 36 q6 -8 0 -16 q-6 -8 0 -16"/>
+            <path d="M650 36 q6 -8 0 -16 q-6 -8 0 -16 M710 36 q6 -8 0 -16 q-6 -8 0 -16"/>
+            <path d="M120 250 q8 -6 16 0 q8 6 16 0 M120 330 q8 -6 16 0 q8 6 16 0"/>
+            <path d="M330 418 q6 -8 0 -16 q-6 -8 0 -16 M450 418 q6 -8 0 -16 q-6 -8 0 -16"/>
+          </g>
+        </svg>
+        <div class="legend"><span><i style="color:var(--warm)"></i>Sıvı hattı</span><span><i style="color:#56b4ff"></i>Emiş hattı</span><span style="margin-left:auto">Ölçeksiz · temsili</span></div>
+      </div>
+
+      <aside class="info" id="info" aria-live="polite">
+        <div class="pic"><span class="chip t tag" id="iTag">M1/M2</span><img id="iImg" src="img/u/penguen.jpg" alt=""></div>
+        <div class="body">
+          <p class="mono" style="color:var(--blue)" id="iEy">Dikey tip soğutucular</p>
+          <h3 id="iTitle">Açık tip dikey soğutucular</h3>
+          <p id="iText">Süt ürünleri, paketli şarküteri ve meyve-sebze için. Hava perdesi ürünü kapı olmadan soğuk tutar; müşteri elini uzatıp alır.</p>
+          <dl class="kv">
+            <dt>Modeller</dt><dd id="iModels"></dd>
+            <dt>Bağlantı</dt><dd id="iConn">Uzak ünite · merkezi sisteme bağlı</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+    <p class="modenote" id="modenote"><b>Merkezi sistemde</b> kompresörler makine dairesinde çalışır; dolapların ısısı mağazanın dışına atılır. Satış alanı sessiz kalır, yaz aylarında klima yükü artmaz.</p>
+
+    <!-- KONFİGÜRATÖR -->
+    <div class="cfg reveal" id="cfg">
+      <div class="cfg-l">
+        <p class="eyebrow">Ön hesap</p>
+        <h3>Mağazanız kaç metrekare?</h3>
+        <p>Satış alanını seçin; size uygun dolap metrajını ve soğutma altyapısını yaklaşık olarak çıkaralım.</p>
+        <div class="area">
+          <div class="v"><span id="aV">620</span><small>m²</small></div>
+          <div class="k" id="aK">Süpermarket</div>
+          <input type="range" id="area" min="80" max="3000" step="10" value="620" aria-label="Satış alanı (m²)">
+          <div class="ticks"><span>80 m²</span><span>1.000</span><span>2.000</span><span>3.000 m²</span></div>
+        </div>
+      </div>
+      <div class="cfg-r">
+        <div class="out"><div class="k">Dikey soğutucu</div><div class="v"><span id="o1">12,5</span> <small>m</small></div><div class="s">Süt, şarküteri, içecek</div></div>
+        <div class="out"><div class="k">Yatay servis reyonu</div><div class="v"><span id="o2">3,75</span> <small>m</small></div><div class="s">Şarküteri, kasap, peynir</div></div>
+        <div class="out"><div class="k">Derin dondurucu</div><div class="v"><span id="o3">5</span> <small>m</small></div><div class="s">Havuz tipi + dikey</div></div>
+        <div class="out"><div class="k">Soğuk oda</div><div class="v"><span id="o4">12</span> <small>m²</small></div><div class="s">Arka alanda stok için</div></div>
+        <div class="out wide"><div><div class="k">Önerilen altyapı</div><div class="v" id="o5">Kompakt merkezi ünite</div></div><a class="btn" href="#iletisim" id="cfgBtn">Bu yerleşim için keşif isteyin <span class="ar">→</span></a></div>
+      </div>
+    </div>
+    <p class="foot-note">Metrajlar 1,25 m modül katlarına yuvarlanır. Kesin liste mimari plan ve yerinde keşif sonrası çıkarılır.</p>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="edit" aria-label="Servis reyonu">
+  <div class="im" role="img" aria-label="Şarküteri servis reyonunda beyaz peynir, kaşar, sucuk ve pastırma"></div>
+  <div class="tx reveal">
+    <p class="eyebrow">Yatay tip reyon</p>
+    <h2>Mahalle marketinin vitrini tezgâhtır.</h2>
+    <p>Beyaz peynirin kurumadan, sucuğun terlemeden, pastırmanın rengini kaybetmeden durması; doğru hava akışına, doğru neme ve doğru ışığa bağlıdır. Tuna, Kuğu ve Pelikan serileri bu dengeyi bükülmüş ön camın arkasında kurar.</p>
+    <div class="spec">
+      <div><b>M1</b><span>−1 / +5 °C ürün sınıfı</span></div>
+      <div><b>3 seri</b><span>Tuna, Kuğu, Pelikan + Yunus</span></div>
+      <div><b>Uzak ünite</b><span>Merkezi sisteme bağlanır</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜRÜNLER -->
+<section class="sec" id="urunler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Ürün ailesi</p>
+        <h2>Penguen'den Flamingo'ya, her reyon için bir model.</h2>
+      </div>
+      <p>Modellerimize hayvan adları veriyoruz; her biri sahada bir işi en iyi yapmak için tasarlandı. Kategori seçin, aileyi tanıyın.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="fam-note"><span id="famNote"></span><a class="link" href="https://www.diktas.com/files/file/diktas-2015-catalogue.pdf" target="_blank" rel="noopener">Kataloğu indirin (PDF)</a></div>
+    <div class="rail" id="rail"></div>
+
+    <div class="why">
+      <div class="reveal"><span class="mono" style="color:var(--blue)">01</span><h3>Kendi sacımızı kendimiz büküyoruz</h3><p>Gövde, panel ve boya aynı çatı altında. Ölçüye özel dolap, dışarıya bağımlı kalmadan üretilir.</p></div>
+      <div class="reveal"><span class="mono" style="color:var(--blue)">02</span><h3>Test edilmeden yola çıkmaz</h3><p>Modeller EN ISO 23953'e göre, iklimlendirilmiş test odamızda ölçülür.</p></div>
+      <div class="reveal"><span class="mono" style="color:var(--blue)">03</span><h3>Anahtar teslim kurulum</h3><p>Planlama, dolaplar, soğuk oda ve merkezi sistem tek muhatapla; mağaza açılış gününe hazır.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST ODASI -->
+<section class="test sec" id="test">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">EN ISO 23953 test odası</p>
+        <h2>Her dolap, mağazanın en zor gününde ölçülür.</h2>
+      </div>
+      <p>Test odamız Bristol Üniversitesi tarafından tasarlandı ve akredite edildi. Dolaplar 25 °C ve %60 nemde, defrost döngüleri dahil 24 saat boyunca ölçülür; ürün sıcaklığı sınıfının dışına çıkmamalıdır.</p>
+    </div>
+    <div class="lab reveal">
+      <div class="chart">
+        <div class="chart-top"><span class="mono">En sıcak M-paket sıcaklığı · 24 saat</span><span class="mono" style="color:#fff" id="chartNow">—</span></div>
+        <svg viewBox="0 0 800 340" id="chartSvg" aria-label="24 saatlik ürün sıcaklığı grafiği"></svg>
+        <p class="foot-note" style="margin-top:4px">Temsili eğri; gerçek ölçüm raporları model bazında paylaşılır.</p>
+      </div>
+      <div class="cond">
+        <div><div class="k">Ortam (iklim sınıfı 3)</div><div class="v">25 °C</div></div>
+        <div><div class="k">Bağıl nem</div><div class="v">%60</div></div>
+        <div><div class="k">Ürün sınıfı M1</div><div class="v">−1 / +5 °C</div><p>Süt ürünleri ve şarküteri için en yaygın sınıf.</p></div>
+      </div>
+    </div>
+    <div class="certs">
+      <div class="reveal"><b>ISO 9001</b><span>Kalite yönetim sistemi</span></div>
+      <div class="reveal"><b>CE · LVD & EMC</b><span>SGS onaylı uygunluk</span></div>
+      <div class="reveal"><b>UK ETL · 24 ürün</b><span>Enerji verimliliği listesi</span></div>
+      <div class="reveal"><b>Oxford 76</b><span>ECA onaylı ilk modelimiz (2013)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARİHÇE -->
+<section class="sec" id="tarihce">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:10px">
+      <div>
+        <p class="eyebrow">Tarihçe</p>
+        <h2>200 metrekareden 20.000 metrekareye.</h2>
+      </div>
+      <p>Kare alanlar gerçek ölçeğiyle çizildi. Aşağı kaydırın; atölyenin fabrikaya dönüşünü izleyin.</p>
+    </div>
+    <div class="hist">
+      <div class="stage">
+        <div class="sq-box" id="sqBox"></div>
+        <div class="stage-cap"><div class="yr" id="yr">1961</div><div class="m2">kapalı alan<b id="m2">—</b></div></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-y="1961" data-a="0"><span class="y">1961</span><h3>Ticari hayata başlangıç</h3><p>Ankara'da, soğutma işine ilk adım.</p></li>
+        <li data-y="1963" data-a="200"><span class="y">1963</span><h3>İlk dolap, 200 m² atölyede</h3><p>İlk ticari buzdolabı küçük bir atölyede üretildi.</p></li>
+        <li data-y="1978" data-a="800"><span class="y">1978</span><h3>800 m² yeni atölye</h3><p>Talep büyüdükçe üretim de büyüdü.</p></li>
+        <li data-y="1989" data-a="800"><span class="y">1989</span><h3>Almanya'ya ilk ihracat</h3><p>Ankara'da üretilen dolaplar ilk kez yurt dışında.</p></li>
+        <li data-y="1993" data-a="2000"><span class="y">1993</span><h3>2.000 m² fabrika, CNC üretim</h3><p>Poliüretan gövdeli teşhir dolaplarına geçiş.</p></li>
+        <li data-y="2007" data-a="10000"><span class="y">2007</span><h3>10.000 m² kapalı alan</h3><p>Üretim 10.000 m² kapalı alana taşındı.</p></li>
+        <li data-y="2012" data-a="10000"><span class="y">2012</span><h3>Akredite test odası</h3><p>EN 23953 test odası, Bristol Üniversitesi akreditasyonuyla devrede.</p></li>
+        <li data-y="2016" data-a="20000"><span class="y">2016</span><h3>Boya ve sac hattına yatırım</h3><p>İsviçre'den GEMA toz boya, İtalya'dan Salvagnini panel bükme. Üretimin %55'i 32 ülkeye.</p></li>
+        <li data-y="Bugün" data-a="20000"><span class="y">Bugün</span><h3>20.000 m², 65 yıllık birikim</h3><p>Mikro marketten hipermarkete anahtar teslim soğutma.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FABRİKA -->
+<section class="fac" aria-label="Fabrika">
+  <div class="wrap reveal">
+    <p class="eyebrow">Sincan, Ankara</p>
+    <h2>Sactan soğuk zincire, tek çatı altında.</h2>
+    <div class="mach">
+      <div><b>Salvagnini</b><span>Otomatik panel bükme · İtalya</span></div>
+      <div><b>GEMA</b><span>Elektrostatik toz boya · İsviçre</span></div>
+      <div><b>Lazer kesim</b><span>Ölçüye özel sac parçalar</span></div>
+      <div><b>Poliüretan</b><span>CNC ile köpüklenen yalıtımlı gövde</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section class="sec" id="iletisim">
+  <div class="wrap contact">
+    <div class="exp reveal">
+      <p class="eyebrow">İhracat & satış</p>
+      <div class="big-n" style="margin-top:20px">32</div>
+      <p>ülkede marketlerin soğuk zinciri Diktaş dolaplarıyla çalışıyor. Türkiye'de ya da yurt dışında; mağazanızın planını gönderin, size özel yerleşimi ve teklifi hazırlayalım.</p>
+      <dl class="addr">
+        <dt>Adres</dt><dd><a href="https://maps.google.com/?q=39.963093,32.550817" target="_blank" rel="noopener">1. Organize Sanayi Bölgesi, Kırımhanlığı Cad. No: 18<br>06935 Sincan / Ankara</a></dd>
+        <dt>Telefon</dt><dd><a href="tel:+903122670190">+90 312 267 01 90</a></dd>
+        <dt>Faks</dt><dd>+90 312 267 10 03</dd>
+        <dt>E-posta</dt><dd><a href="mailto:diktas@diktas.com">diktas@diktas.com</a></dd>
+      </dl>
+    </div>
+    <form class="reveal" id="form" novalidate>
+      <h3>Teklif isteyin</h3>
+      <p class="sub">Mağazanızı kısaca anlatın; satış ekibimiz size dönüş yapsın.</p>
+      <div class="row2">
+        <div class="fld"><label for="f1">Ad soyad</label><input id="f1" autocomplete="name"></div>
+        <div class="fld"><label for="f2">Firma</label><input id="f2" autocomplete="organization"></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="f3">Telefon</label><input id="f3" type="tel" autocomplete="tel"></div>
+        <div class="fld"><label for="f4">Şehir / ülke</label><input id="f4"></div>
+      </div>
+      <div class="fld"><label>İlgilendiğiniz ürünler</label>
+        <div class="pick">
+          <label><input type="checkbox"><span>Dikey soğutucu</span></label>
+          <label><input type="checkbox"><span>Servis reyonu</span></label>
+          <label><input type="checkbox"><span>Derin dondurucu</span></label>
+          <label><input type="checkbox"><span>Soğuk oda</span></label>
+          <label><input type="checkbox"><span>Merkezi sistem</span></label>
+        </div>
+      </div>
+      <div class="fld"><label for="f5">Mağaza alanı</label><input id="f5" placeholder="örn. 620 m²"></div>
+      <div class="fld"><label for="f6">Not</label><textarea id="f6" rows="3" placeholder="Yeni mağaza mı, yenileme mi?"></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Gönder <span class="ar">→</span></button>
+      <p class="toast" id="toast" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="wm">DİKTAŞ</span><p style="margin-top:14px;max-width:280px">Diktaş Soğutma A.Ş. · 1961'den beri ticari soğutma. Ankara'da tasarlanır, test edilir, üretilir.</p></div>
+    <div><h4>Ürünler</h4><a href="#urunler" data-tab="yatay">Yatay tip reyon</a><a href="#urunler" data-tab="dikey">Dikey tip</a><a href="#urunler" data-tab="plugin">İçten motorlu</a><a href="#urunler" data-tab="dondurucu">Derin dondurucu</a><a href="#urunler" data-tab="sistem">Soğutma sistemleri</a></div>
+    <div><h4>Kurumsal</h4><a href="#tarihce">Tarihçe</a><a href="#test">Test odası</a><a href="#planlayici">Market planlayıcı</a><a href="#iletisim">Satış ağı</a></div>
+    <div><h4>İletişim</h4><a href="tel:+903122670190">+90 312 267 01 90</a><a href="mailto:diktas@diktas.com">diktas@diktas.com</a><a href="#iletisim">Sincan / Ankara</a></div>
+    <div class="copy"><span>© 1961–2026 Diktaş Soğutma A.Ş.</span><span>Ön tasarım çalışmasıdır · Webizmo</span></div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s=>document.querySelector(s);
+
+/* NAV */
+const nav=$('#nav'), hero=$('#hero');
+const onScroll=()=>nav.classList.toggle('solid', scrollY > hero.offsetHeight-80);
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+$('#burger').onclick=()=>{const o=nav.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+/* REVEAL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- HERO: BUĞULU CAM ---------- */
+const cv=$('#fog'), ctx=cv.getContext('2d');
+const img=$('.hero-img');
+const mask=document.createElement('canvas'), mx=mask.getContext('2d');
+const tex=document.createElement('canvas'), tx=tex.getContext('2d');
+let W=0,H=0,DPR=Math.min(devicePixelRatio||1,1.5), fogLevel=1, heatOn=false, drips=[], last=null, wiped=0;
+
+function cover(iw,ih,w,h){const s=Math.max(w/iw,h/ih);const dw=iw*s,dh=ih*s;return [(w-dw)/2,(h-dh)/2,dw,dh]}
+function buildTexture(){
+  tex.width=W;tex.height=H;
+  // bulanık görüntü: küçült-büyüt
+  const sm=document.createElement('canvas'),sc=sm.getContext('2d');
+  const f=26; sm.width=Math.max(8,Math.round(W/f)); sm.height=Math.max(8,Math.round(H/f));
+  const [x,y,w,h]=cover(img.naturalWidth,img.naturalHeight,sm.width,sm.height);
+  sc.drawImage(img,x,y,w,h);
+  tx.imageSmoothingEnabled=true; tx.imageSmoothingQuality='high';
+  tx.drawImage(sm,0,0,W,H);
+  // buğu tülü
+  tx.fillStyle='rgba(226,236,242,.72)'; tx.fillRect(0,0,W,H);
+  // düzensiz yoğunluk
+  for(let i=0;i<70;i++){
+    const r=(80+Math.random()*260)*DPR, cx=Math.random()*W, cy=Math.random()*H;
+    const g=tx.createRadialGradient(cx,cy,0,cx,cy,r);
+    const a=Math.random()*.16;
+    g.addColorStop(0,`rgba(240,246,249,${a})`); g.addColorStop(1,'rgba(240,246,249,0)');
+    tx.fillStyle=g; tx.beginPath(); tx.arc(cx,cy,r,0,7); tx.fill();
+  }
+  // alt kenarda daha yoğun yoğuşma
+  const gb=tx.createLinearGradient(0,H*.55,0,H); gb.addColorStop(0,'rgba(236,243,247,0)'); gb.addColorStop(1,'rgba(236,243,247,.35)');
+  tx.fillStyle=gb; tx.fillRect(0,0,W,H);
+  // mikro damlacıklar
+  for(let i=0;i<Math.round(W*H/(1400*DPR*DPR));i++){
+    const cx=Math.random()*W, cy=Math.random()*H, r=(Math.random()**3*3.2+.5)*DPR;
+    tx.fillStyle=`rgba(255,255,255,${.25+Math.random()*.4})`; tx.beginPath(); tx.arc(cx,cy,r,0,7); tx.fill();
+    tx.fillStyle='rgba(60,80,95,.10)'; tx.beginPath(); tx.arc(cx+r*.35,cy+r*.45,r*.9,0,7); tx.fill();
+  }
+}
+function resize(){
+  const r=hero.getBoundingClientRect();
+  W=Math.round(r.width*DPR); H=Math.round(r.height*DPR);
+  cv.width=W; cv.height=H; mask.width=W; mask.height=H;
+  if(img.complete&&img.naturalWidth) buildTexture();
+}
+function wipe(x0,y0,x1,y1,rad){
+  mx.globalCompositeOperation='source-over';
+  mx.strokeStyle='rgba(0,0,0,1)'; mx.lineCap='round'; mx.lineJoin='round';
+  mx.shadowColor='rgba(0,0,0,1)'; mx.shadowBlur=rad*.5;
+  mx.lineWidth=rad; mx.beginPath(); mx.moveTo(x0,y0); mx.lineTo(x1,y1); mx.stroke();
+  mx.shadowBlur=0;
+}
+function spawnDrip(x,y){ if(drips.length<26 && Math.random()<.16) drips.push({x:x+(Math.random()-.5)*40*DPR,y,v:(.6+Math.random()*1.2)*DPR,life:120+Math.random()*220,w:(3+Math.random()*4)*DPR}) }
+function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*DPR,(e.clientY-r.top)*DPR]}
+const finger=$('#finger'), hint=$('#hint');
+cv.addEventListener('pointermove',e=>{
+  const [x,y]=pos(e);
+  finger.style.transform=`translate(${e.clientX-hero.getBoundingClientRect().left}px,${e.clientY-hero.getBoundingClientRect().top}px)`;
+  if(last){ wipe(last[0],last[1],x,y,58*DPR); spawnDrip(x,y); wiped+=Math.hypot(x-last[0],y-last[1]); if(wiped>900*DPR) hint.classList.add('gone') }
+  last=[x,y];
+});
+cv.addEventListener('pointerleave',()=>last=null);
+cv.addEventListener('pointerdown',e=>{last=pos(e)});
+
+// açılışta parmakla yazılmış "1961"
+function writeIntro(){
+  if(RM) return;
+  const t0=performance.now(), dur=1900;
+  const fs=Math.min(H>W*1.1?W*.2:W*.115, H*.24);
+  mx.font=`800 ${fs}px Archivo, sans-serif`;
+  const tw=mx.measureText('1961').width;
+  const port=H>W*1.1; const px=W-tw-W*.06, py=port?H*.3:H*.42;
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur);
+    mx.save();
+    mx.beginPath(); mx.rect(px-fs*.1,0,(tw+fs*.2)*p+fs*.1,H); mx.clip();
+    mx.font=`800 ${fs}px Archivo, sans-serif`;
+    mx.lineWidth=fs*.075; mx.lineJoin='round'; mx.lineCap='round';
+    mx.strokeStyle='#000'; mx.shadowColor='#000'; mx.shadowBlur=fs*.03;
+    mx.strokeText('1961',px,py);
+    mx.restore();
+    if(p<1) requestAnimationFrame(step);
+    else for(let i=0;i<10;i++) drips.push({x:px+Math.random()*tw,y:py-Math.random()*fs*.6,v:(.5+Math.random())*DPR,life:160+Math.random()*200,w:(3+Math.random()*3)*DPR});
+  };
+  requestAnimationFrame(step);
+}
+
+let visEl=$('#vis'), tEl=$('#tProd'), frame=0;
+function loop(){
+  frame++;
+  // buğu geri gelir
+  mx.globalCompositeOperation='destination-out';
+  mx.fillStyle=`rgba(0,0,0,${heatOn?0:.0045})`; mx.fillRect(0,0,W,H);
+  // damlalar iz bırakarak süzülür
+  mx.globalCompositeOperation='source-over'; mx.fillStyle='#000';
+  for(let i=drips.length-1;i>=0;i--){const d=drips[i]; d.y+=d.v; d.x+=(Math.random()-.5)*.6; d.v*=.995; d.life--; mx.beginPath(); mx.arc(d.x,d.y,d.w*.5,0,7); mx.fill(); if(d.life<=0||d.y>H) drips.splice(i,1)}
+  // ısıtma
+  fogLevel += ((heatOn?0:1)-fogLevel)*.03;
+  ctx.globalCompositeOperation='source-over';
+  ctx.clearRect(0,0,W,H);
+  ctx.globalAlpha=fogLevel; ctx.drawImage(tex,0,0); ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='destination-out'; ctx.drawImage(mask,0,0);
+  // yazı okunurluğu için sol alt tül (silinse de kalır)
+  ctx.globalCompositeOperation='source-over';
+  ctx.save(); ctx.translate(W*.04,H*.78); ctx.scale(1,.62);
+  const R=W*.6, g=ctx.createRadialGradient(0,0,0,0,0,R);
+  g.addColorStop(0,'rgba(234,241,245,.8)'); g.addColorStop(.55,'rgba(234,241,245,.55)'); g.addColorStop(1,'rgba(234,241,245,0)');
+  ctx.fillStyle=g; ctx.fillRect(-R,-R,2*R,2*R); ctx.restore();
+  if(frame%30===0){
+    // görünürlük ölçümü (seyrek örnekleme)
+    const d=mx.getImageData(0,0,W,H).data; let s=0,n=0;
+    for(let i=3;i<d.length;i+=4*997){s+=d[i];n++}
+    const v=Math.round(Math.min(100, (1-fogLevel)*100 + (s/n/255)*100*fogLevel*1.1 + 6));
+    visEl.textContent='%'+Math.min(100,v);
+    const t=3.1+Math.sin(frame/90)*.18+(Math.random()-.5)*.06;
+    tEl.textContent='+'+t.toFixed(1).replace('.',',')+' °C';
+  }
+  requestAnimationFrame(loop);
+}
+const heatBtn=$('#heat');
+heatBtn.onclick=()=>{heatOn=!heatOn; heatBtn.setAttribute('aria-pressed',heatOn); if(heatOn) hint.classList.add('gone')};
+function start(){resize(); writeIntro(); requestAnimationFrame(loop)}
+if(img.complete&&img.naturalWidth) document.fonts.ready.then(start); else img.addEventListener('load',()=>document.fonts.ready.then(start));
+let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(()=>{const old=document.createElement('canvas');old.width=mask.width;old.height=mask.height;old.getContext('2d').drawImage(mask,0,0);resize();mx.drawImage(old,0,0,W,H)},150)});
+
+/* ---------- PLAN ---------- */
+const ZONES={
+  dikey:{ey:'Dikey tip soğutucular',t:'Açık tip dikey soğutucular',tag:'M1 / M2',img:'penguen',tx:'Süt ürünleri, paketli şarküteri, meyve-sebze. Hava perdesi ürünü kapı olmadan soğuk tutar; müşteri elini uzatıp alır.',m:['Penguen','Penguen Low','Penguen 70 SL','Oxford','Vega'],c:'Uzak ünite · merkezi sisteme bağlı'},
+  camkapi:{ey:'Dikey tip soğutucular',t:'Cam kapılı dikey soğutucular',tag:'H1 / M2',img:'oxford-76hgd',tx:'İçecek ve süt ürünleri için. Kapı, soğuk havayı dolabın içinde tutar; açık dolaba göre enerji tüketimi belirgin şekilde düşer.',m:['Oxford 76 GSD','Oxford 76 HGD','Penguen M HGD'],c:'Sürgülü ya da menteşeli kapı · uzak ünite'},
+  yatay:{ey:'Yatay tip reyon soğutucular',t:'Servis reyonu',tag:'M1',img:'kugu',tx:'Şarküteri, kasap ve peynir tezgâhı. Bükülmüş ön cam, personel tarafında servis tablası; ürün kurumadan sergilenir.',m:['Tuna VG','Tuna CG','Tuna Classic','Kuğu','Yunus','Pelikan'],c:'Uzak ünite · merkezi sisteme bağlı'},
+  dondurucu:{ey:'Derin dondurucular',t:'Havuz tipi derin dondurucu',tag:'L1 · −18 °C',img:'island',tx:'Dondurulmuş ürün ve dondurma için. Mağazanın ortasında, her yönden ulaşılabilen ada yerleşimi.',m:['Island','Igloo','Combi','Flamingo LT'],c:'Uzak ünite ya da içten motorlu'},
+  plugin:{ey:'İçten motorlu dolaplar',t:'Kasa önü şişe soğutucu',tag:'H1',img:'flamingo',tx:'Prize takılır, tesisat gerektirmez. Kasa önü, kampanya alanı ya da sonradan eklenen reyonlar için esnek çözüm.',m:['Flamingo NT','Hemera','Artemis','Nice','Apollo','Orion','Pandora'],c:'Kendi kompresörü · fişe takılır'},
+  sogukoda:{ey:'Depolama',t:'Soğuk oda',tag:'0 / +4 °C',img:'kompakt',tx:'Arka alanda stok için soğuk oda panelleri. Reyona çıkmadan önce ürün de soğuk zincirde kalır.',m:['Soğuk oda panelleri','Split soğutma grubu'],c:'Panel sistem · ölçüye özel'},
+  merkezi:{ey:'Soğutma sistemleri',t:'Merkezi soğutma ünitesi',tag:'Makine dairesi',img:'merkezi',tx:'Tüm uzak üniteli dolapları ve soğuk odayı tek kompresör grubundan besler. Isı mağazanın dışına atılır, bakım tek noktadan yapılır.',m:['Merkezi soğutma ünitesi','Kompakt (kabinli) merkezi ünite','Split soğutma grubu'],c:'Sıvı ve emiş hatlarıyla dolaplara bağlı'}
+};
+const board=$('#board');
+function showZone(k){
+  const z=ZONES[k]; if(!z) return;
+  document.querySelectorAll('.z').forEach(e=>e.classList.toggle('on',e.dataset.z===k));
+  $('#iEy').textContent=z.ey; $('#iTitle').textContent=z.t; $('#iText').textContent=z.tx; $('#iTag').textContent=z.tag;
+  $('#iModels').innerHTML=z.m.map(m=>`<span class="chip">${m}</span>`).join('');
+  let c=z.c; if(board.classList.contains('mode-plug') && k!=='plugin' && k!=='merkezi') c='İçten motorlu versiyon · fişe takılır';
+  $('#iConn').textContent=c;
+  const im=$('#iImg'); im.style.opacity=0; setTimeout(()=>{im.src='img/u/'+z.img+'.jpg'; im.alt=z.t; im.onload=()=>im.style.opacity=1},150);
+}
+let cur='dikey';
+document.querySelectorAll('.z').forEach(el=>{
+  const k=el.dataset.z;
+  el.addEventListener('mouseenter',()=>{cur=k;showZone(k)});
+  el.addEventListener('click',()=>{cur=k;showZone(k)});
+  el.addEventListener('focus',()=>{cur=k;showZone(k)});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cur=k;showZone(k)}});
+});
+showZone('dikey');
+const NOTES={
+  remote:'<b>Merkezi sistemde</b> kompresörler makine dairesinde çalışır; dolapların ısısı mağazanın dışına atılır. Satış alanı sessiz kalır, yaz aylarında klima yükü artmaz.',
+  plug:'<b>İçten motorlu dolaplarda</b> her dolabın kendi kompresörü vardır; tesisat gerekmez, yerleşim kolayca değişir. Karşılığında ısı satış alanına verilir, küçük mağazada pratik, büyük mağazada klima yükü demektir.'
+};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  board.classList.toggle('mode-plug',b.dataset.mode==='plug');
+  $('#modenote').innerHTML=NOTES[b.dataset.mode]; showZone(cur);
+});
+
+/* ---------- KONFİGÜRATÖR ---------- */
+const area=$('#area');
+const mod=v=>Math.max(1.25,Math.round(v/1.25)*1.25);
+const fmt=v=>(Math.round(v*100)/100).toLocaleString('tr-TR');
+function calc(){
+  const a=+area.value; const p=(a-80)/(3000-80)*100; area.style.setProperty('--p',p+'%');
+  $('#aV').textContent=a.toLocaleString('tr-TR');
+  $('#aK').textContent=a<150?'Mikro market':a<400?'Market':a<1500?'Süpermarket':'Hipermarket';
+  $('#o1').textContent=fmt(mod(Math.max(2.5,a*.02)));
+  $('#o2').textContent=a<120?'—':fmt(mod(a*.0062));
+  $('#o3').textContent=fmt(mod(Math.max(1.25,a*.0075)));
+  $('#o4').textContent=a<200?'—':Math.round(a*.02);
+  $('#o5').textContent=a<250?'İçten motorlu dolaplar':a<900?'Kompakt merkezi ünite':'Merkezi soğutma ünitesi';
+}
+area.addEventListener('input',calc); calc();
+$('#cfgBtn').addEventListener('click',()=>{$('#f5').value=area.value+' m²'});
+
+/* ---------- ÜRÜNLER ---------- */
+const FAM=[
+  {k:'yatay',n:'Yatay tip reyon',note:'Şarküteri, kasap ve peynir tezgâhları için servis reyonları.',items:[['Tuna VG','tuna-vg','Düz ön cam'],['Tuna CG','tuna-cg','Bükülmüş ön cam'],['Kuğu','kugu','Servis reyonu'],['Yunus','yunus','Servis reyonu'],['Pelikan','pelikan','Servis reyonu']]},
+  {k:'dikey',n:'Dikey tip',note:'Uzak üniteli açık ve cam kapılı dikey soğutucular.',items:[['Penguen','penguen','Açık tip · uzak ünite'],['Penguen M HGD','penguen-m-hgd','Menteşeli cam kapı · uzak ünite'],['Oxford 76 GSD','oxford-76gsd','Sürgülü cam kapı · uzak ünite'],['Oxford 76 HGD','oxford-76hgd','Menteşeli cam kapı · uzak ünite'],['Flamingo NT','flamingo','Şişe soğutucu']]},
+  {k:'plugin',n:'İçten motorlu',note:'Kendi kompresörüyle çalışan, prize takılan dolaplar.',items:[['Hemera','hemera','Servis reyonu · içten motorlu'],['Artemis VG','artemis-vg','Düz cam · içten motorlu'],['Nice Glass Door','nice-gd','Cam kapılı · içten motorlu']]},
+  {k:'dondurucu',n:'Derin dondurucu',note:'Havuz tipi, içten motorlu ve dikey derin dondurucular.',items:[['Island','island','Havuz tipi'],['Igloo','igloo','Havuz tipi'],['Porto','porto','İçten motorlu'],['Combi','combi','Dikey + havuz kombinasyon']]},
+  {k:'sistem',n:'Soğutma sistemleri',note:'Mağazanın tüm soğuk zincirini besleyen üniteler.',items:[['Merkezi Ünite','merkezi','Çoklu kompresör grubu'],['Kompakt Merkezi','kompakt','Kabinli merkezi ünite'],['Split Grup','split','Soğuk oda ve tekil dolap']]}
+];
+const tabs=$('#tabs'), rail=$('#rail');
+function renderFam(k){
+  const f=FAM.find(x=>x.k===k);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  $('#famNote').textContent=f.note;
+  rail.innerHTML=f.items.map((it,i)=>`<article class="card" style="animation-delay:${i*60}ms"><div class="ph"><img src="img/u/${it[1]}.jpg" alt="${it[0]}" loading="lazy"></div><div class="meta"><div><h3>${it[0]}</h3><div class="sub">${it[2]}</div></div><span class="no">${String(i+1).padStart(2,'0')}/${String(f.items.length).padStart(2,'0')}</span></div></article>`).join('');
+  rail.scrollLeft=0;
+}
+tabs.innerHTML=FAM.map(f=>`<button role="tab" data-k="${f.k}">${f.n}<sup>${f.items.length}</sup></button>`).join('');
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>renderFam(b.dataset.k));
+renderFam('dikey');
+document.querySelectorAll('footer [data-tab]').forEach(a=>a.addEventListener('click',()=>renderFam(a.dataset.tab)));
+
+/* ---------- TEST GRAFİĞİ ---------- */
+const svg=$('#chartSvg'), NS='http://www.w3.org/2000/svg';
+const X0=40,X1=790,Y0=20,Y1=300, tmin=-2,tmax=8;
+const yv=t=>Y1-(t-tmin)/(tmax-tmin)*(Y1-Y0), xv=h=>X0+h/24*(X1-X0);
+let s='';
+s+=`<rect class="band" x="${X0}" y="${yv(5)}" width="${X1-X0}" height="${yv(-1)-yv(5)}"/>`;
+s+=`<line class="bandl" x1="${X0}" x2="${X1}" y1="${yv(5)}" y2="${yv(5)}"/><line class="bandl" x1="${X0}" x2="${X1}" y1="${yv(-1)}" y2="${yv(-1)}"/>`;
+s+=`<text class="axt" x="${X1-4}" y="${yv(5)-6}" text-anchor="end" fill="#7fc0ea">M1 üst sınır +5 °C</text>`;
+for(let t=-2;t<=8;t+=2){s+=`<line class="ax" x1="${X0}" x2="${X1}" y1="${yv(t)}" y2="${yv(t)}" opacity=".5"/><text class="axt" x="${X0-8}" y="${yv(t)+4}" text-anchor="end">${t}</text>`}
+for(let h=0;h<=24;h+=4){s+=`<text class="axt" x="${xv(h)}" y="${Y1+20}" text-anchor="middle">${String(h).padStart(2,'0')}:00</text>`}
+const DF=[5,11,17,23];
+DF.forEach(h=>{s+=`<rect class="dfr" x="${xv(h)}" y="${Y0}" width="${xv(h+.6)-xv(h)}" height="${Y1-Y0}"/><text class="dfl" x="${xv(h)+4}" y="${Y0+12}">DEFROST</text>`});
+// eğri
+let pts=[], seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<=480;i++){const h=i/20; let t=2.6+Math.sin(h*1.7)*.18+(rnd()-.5)*.12;
+  DF.forEach(d=>{const dt=h-d; if(dt>0&&dt<2.2){t+= dt<.6? dt/.6*1.7 : 1.7*Math.exp(-(dt-.6)*2.4)}});
+  pts.push([xv(h),yv(t),t])}
+s+=`<path id="curve" d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}"/>`;
+s+=`<circle id="dot" r="4.5" fill="#fff" cx="${pts[0][0]}" cy="${pts[0][1]}"/>`;
+svg.innerHTML=s;
+const curve=$('#curve'), L=curve.getTotalLength(), dot=$('#dot');
+curve.style.strokeDasharray=L; curve.style.strokeDashoffset=L;
+let drawn=false;
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!drawn){drawn=true;o.disconnect();
+  const t0=performance.now(), dur=RM?1:3600;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur); curve.style.strokeDashoffset=L*(1-p);
+    const idx=Math.min(pts.length-1,Math.floor(p*(pts.length-1))); dot.setAttribute('cx',pts[idx][0]); dot.setAttribute('cy',pts[idx][1]);
+    const max=Math.max(...pts.slice(0,idx+1).map(q=>q[2]));
+    $('#chartNow').textContent=`Ölçülen en yüksek: +${max.toFixed(1).replace('.',',')} °C · sınıf içinde`;
+    if(p<1) requestAnimationFrame(step)}; requestAnimationFrame(step)}})},{threshold:.4}).observe(svg);
+
+/* ---------- TARİHÇE KARELERİ ---------- */
+const AREAS=[200,800,2000,10000,20000], box=$('#sqBox');
+AREAS.forEach(a=>{const d=document.createElement('div');d.className='sq';d.dataset.a=a;d.innerHTML=`<em>${a.toLocaleString('tr-TR')} m²</em>`;box.appendChild(d)});
+function sizeSq(active){
+  const S=Math.min(box.clientWidth,box.clientHeight);
+  box.querySelectorAll('.sq').forEach(d=>{const a=+d.dataset.a; const side=S*Math.sqrt(a/20000);
+    d.style.width=d.style.height=side+'px'; d.firstChild.style.display=side<64?'none':''; d.classList.toggle('show',a<=active&&active>0); d.classList.toggle('cur',a===active)})
+}
+let curA=0;
+const stepsIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('#steps li').forEach(l=>l.classList.remove('act')); e.target.classList.add('act');
+  curA=+e.target.dataset.a; $('#yr').textContent=e.target.dataset.y; $('#m2').textContent=curA?curA.toLocaleString('tr-TR')+' m²':'—'; sizeSq(curA)}})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#steps li').forEach(l=>stepsIO.observe(l));
+addEventListener('resize',()=>sizeSq(curA)); sizeSq(0);
+
+/* ---------- FORM ---------- */
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#toast').textContent='Bu bir ön tasarımdır; canlı sitede talebiniz doğrudan satış ekibine iletilir.'});
+})();
+</script>
+</body>
+</html>
