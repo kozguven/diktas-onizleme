@@ -7,6 +7,7 @@
 <meta name="description" content="Diktaş Soğutma A.Ş. — market ve süpermarketler için yatay ve dikey reyon soğutucular, derin dondurucular ve merkezi soğutma sistemleri. 1961'den beri Ankara'da üretim.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c1b2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b6fb6%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2720%27 fill=%27white%27 text-anchor=%27middle%27%3ED%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Diktaş Soğutma — ön tasarım">
 <meta property="og:description" content="Buğulu camın ardındaki ürün satılmaz.">
 <meta property="og:image" content="https://kozguven.github.io/diktas-onizleme/img/og.jpg">
@@ -736,7 +737,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* ---------- HERO: BUĞULU CAM ---------- */
 const cv=$('#fog'), ctx=cv.getContext('2d');
 const img=$('.hero-img');
-const mask=document.createElement('canvas'), mx=mask.getContext('2d');
+const mask=document.createElement('canvas'), mx=mask.getContext('2d',{willReadFrequently:true});
 const tex=document.createElement('canvas'), tx=tex.getContext('2d');
 let W=0,H=0,DPR=Math.min(devicePixelRatio||1,1.5), fogLevel=1, heatOn=false, drips=[], last=null, wiped=0;
 
